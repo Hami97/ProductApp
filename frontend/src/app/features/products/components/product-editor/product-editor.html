@@ -1,0 +1,88 @@
+<section class="panel">
+  <div class="panel-header">
+    <div>
+      <p class="panel-kicker">Editor</p>
+      <h2>{{ title }}</h2>
+      <p class="editor-hint">{{ hint }}</p>
+    </div>
+    @if (mode !== 'create' || editingProductId !== null) {
+      <button type="button" class="link-button" (click)="cancelRequested.emit()">Cancel edit</button>
+    }
+  </div>
+
+  @if (mode === 'delete') {
+    <div class="delete-preview" [class.is-empty]="editingProductId === null">
+      <div class="delete-preview-header">
+        <span class="preview-label">Selected product</span>
+        @if (editingProductId !== null) {
+          <span class="preview-id">#{{ editingProductId }}</span>
+        }
+      </div>
+
+      <h3>{{ selectedProductName }}</h3>
+
+      @if (editingProductId !== null) {
+        <dl class="preview-grid">
+          <div>
+            <dt>Price</dt>
+            <dd>{{ form.getRawValue().productPrice }}</dd>
+          </div>
+          <div>
+            <dt>Category</dt>
+            <dd>{{ form.getRawValue().productCategory || '-' }}</dd>
+          </div>
+          <div>
+            <dt>Status</dt>
+            <dd>{{ form.getRawValue().isExpire ? 'Expired' : 'Active' }}</dd>
+          </div>
+          <div>
+            <dt>Date</dt>
+            <dd>{{ form.getRawValue().dateTime }}</dd>
+          </div>
+        </dl>
+
+        <p class="preview-description">{{ form.getRawValue().productDescription }}</p>
+      }
+
+      <button type="button" class="primary-button danger-button" [disabled]="isSaving" (click)="submitRequested.emit()">
+        {{ submitLabel }}
+      </button>
+    </div>
+  } @else {
+    <form [formGroup]="form" (ngSubmit)="submitRequested.emit()" class="product-form">
+      <label>
+        <span>Product name</span>
+        <input type="text" formControlName="productName" />
+      </label>
+
+      <label>
+        <span>Price</span>
+        <input type="number" min="0" step="0.01" formControlName="productPrice" />
+      </label>
+
+      <label>
+        <span>Description</span>
+        <textarea rows="4" formControlName="productDescription"></textarea>
+      </label>
+
+      <label>
+        <span>Category</span>
+        <input type="text" formControlName="productCategory" />
+      </label>
+
+      <label>
+        <span>Date and time</span>
+        <input type="datetime-local" formControlName="dateTime" />
+      </label>
+
+      <label class="checkbox-field">
+        <input type="checkbox" formControlName="isExpire" />
+        <span>Expired</span>
+      </label>
+
+      <button type="submit" class="primary-button" [disabled]="isSaving">
+        {{ submitLabel }}
+      </button>
+    </form>
+  }
+</section>

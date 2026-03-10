@@ -1,0 +1,98 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Create API Controller",
+      "type": "shell",
+      "command": "dotnet",
+      "args": [
+        "new",
+        "apicontroller",
+        "--name",
+        "${input:controllerName}Controller",
+        "--output",
+        "ProductApp/Controllers",
+        "--namespace",
+        "ProductApp.Controllers",
+        "--project",
+        "ProductApp/ProductApp.csproj"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "DOTNET_CLI_HOME": "${workspaceFolder}\\.dotnet-cli"
+        }
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Create API Controller With Actions",
+      "type": "shell",
+      "command": "dotnet",
+      "args": [
+        "new",
+        "apicontroller",
+        "--name",
+        "${input:controllerName}Controller",
+        "--output",
+        "ProductApp/Controllers",
+        "--namespace",
+        "ProductApp.Controllers",
+        "--project",
+        "ProductApp/ProductApp.csproj",
+        "--actions"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "DOTNET_CLI_HOME": "${workspaceFolder}\\.dotnet-cli"
+        }
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Create MVC Controller",
+      "type": "shell",
+      "command": "dotnet",
+      "args": [
+        "new",
+        "mvccontroller",
+        "--name",
+        "${input:controllerName}Controller",
+        "--output",
+        "ProductApp/Controllers",
+        "--namespace",
+        "ProductApp.Controllers",
+        "--project",
+        "ProductApp/ProductApp.csproj"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "DOTNET_CLI_HOME": "${workspaceFolder}\\.dotnet-cli"
+        }
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared"
+      },
+      "problemMatcher": []
+    }
+  ],
+  "inputs": [
+    {
+      "id": "controllerName",
+      "type": "promptString",
+      "description": "Controller name without the Controller suffix",
+      "default": "Products"
+    }
+  ]
+}

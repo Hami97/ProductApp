@@ -1,0 +1,261 @@
+:host {
+  display: block;
+}
+
+.panel {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.84), rgba(255, 255, 255, 0.72));
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: 28px;
+  box-shadow: 0 24px 80px rgba(15, 23, 42, 0.08);
+  padding: 22px;
+  backdrop-filter: blur(18px);
+}
+
+.table-panel {
+  min-height: 0;
+}
+
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.panel-header h2 {
+  margin: 0;
+  font-size: 1.65rem;
+  letter-spacing: -0.03em;
+  color: #0f172a;
+}
+
+.panel-kicker {
+  margin: 0 0 8px;
+  color: #2563eb;
+  font-size: 0.76rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+.table-note {
+  color: #64748b;
+  font-weight: 600;
+}
+
+.table-wrap {
+  overflow-x: auto;
+  border-radius: 22px;
+  border: 1px solid rgba(203, 213, 225, 0.8);
+  background: rgba(248, 250, 252, 0.82);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 14px 12px;
+  border-bottom: 1px solid rgba(226, 232, 240, 0.9);
+  text-align: left;
+  vertical-align: top;
+}
+
+th {
+  background: rgba(241, 245, 249, 0.92);
+  color: #64748b;
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-weight: 800;
+}
+
+tbody tr {
+  transition: background 0.18s ease;
+}
+
+tbody tr:hover {
+  background: rgba(255, 255, 255, 0.66);
+}
+
+.description {
+  margin-top: 8px;
+  color: #64748b;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  max-width: 320px;
+}
+
+.price-cell {
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.actions {
+  white-space: nowrap;
+}
+
+.action-group {
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.action-button {
+  border: 0;
+  border-radius: 999px;
+  padding: 8px 12px;
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.18s ease, opacity 0.18s ease, box-shadow 0.18s ease;
+}
+
+.action-button:hover {
+  transform: translateY(-1px);
+}
+
+.action-button.edit {
+  background: rgba(37, 99, 235, 0.12);
+  color: #1d4ed8;
+}
+
+.action-button.delete {
+  background: rgba(239, 68, 68, 0.12);
+  color: #dc2626;
+}
+
+.empty-state {
+  display: grid;
+  gap: 8px;
+  place-items: start;
+  padding: 22px;
+  border-radius: 24px;
+  background: linear-gradient(180deg, rgba(248, 250, 252, 0.86), rgba(255, 255, 255, 0.76));
+  border: 1px dashed rgba(148, 163, 184, 0.34);
+  color: #64748b;
+}
+
+.empty-state strong {
+  font-size: 1.08rem;
+  color: #0f172a;
+}
+
+.expiry-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.14);
+  color: #059669;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.expiry-pill.expired {
+  background: rgba(239, 68, 68, 0.12);
+  color: #dc2626;
+}
+
+.mobile-cards {
+  display: none;
+}
+
+.product-card {
+  padding: 18px;
+  border-radius: 24px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.86), rgba(248, 250, 252, 0.78));
+  border: 1px solid rgba(203, 213, 225, 0.7);
+  box-shadow: 0 18px 36px rgba(15, 23, 42, 0.05);
+}
+
+.product-card + .product-card {
+  margin-top: 14px;
+}
+
+.product-card-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: start;
+  min-width: 0;
+}
+
+.product-card h3 {
+  margin: 4px 0 0;
+  font-size: 1.14rem;
+  line-height: 1.2;
+  color: #0f172a;
+}
+
+.product-id,
+.meta-label {
+  display: block;
+  color: #64748b;
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-weight: 700;
+}
+
+.product-description {
+  margin: 14px 0;
+  color: #64748b;
+  line-height: 1.6;
+}
+
+.product-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.product-meta-grid strong {
+  display: block;
+  margin-top: 4px;
+  color: #0f172a;
+}
+
+.card-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 16px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 720px) {
+  .panel {
+    padding: 18px;
+    border-radius: 22px;
+  }
+
+  .table-wrap {
+    display: none;
+  }
+
+  .mobile-cards {
+    display: block;
+  }
+
+  .product-meta-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .product-card-top {
+    flex-wrap: wrap;
+  }
+
+  .product-meta-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .card-actions {
+    justify-content: space-between;
+  }
+}

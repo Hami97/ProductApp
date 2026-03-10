@@ -1,0 +1,102 @@
+<section class="panel table-panel">
+  <div class="panel-header">
+    <div>
+      <p class="panel-kicker">Inventory</p>
+      <h2>Products</h2>
+    </div>
+    @if (isLoading && products.length === 0) {
+      <span class="table-note"></span>
+    }
+  </div>
+
+  @if (!isLoading && products.length === 0) {
+    <div class="empty-state">
+      <strong>No products yet</strong>
+      <p>Add your first product from the form to see it appear here.</p>
+    </div>
+  }
+
+  @if (products.length > 0) {
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Price</th>
+            <th>Category</th>
+            <th>Expired</th>
+            
+            <th>Date</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (product of products; track product.productId) {
+            <tr>
+              <td>{{ product.productId }}</td>
+              <td>
+                <strong>{{ product.productName }}</strong>
+                <div class="description">{{ product.productDescription }}</div>
+              </td>
+              <td class="price-cell">{{ product.productPrice }}</td>
+              <td>{{ product.productCategory || '-' }}</td>
+              <td>
+                <span class="expiry-pill" [class.expired]="product.isExpire">
+                  {{ product.isExpire ? 'Expired' : 'Active' }}
+                </span>
+              </td>
+              <td>{{ product.dateTime | date: 'medium' }}</td>
+              <td class="actions">
+                <div class="action-group">
+                  <button type="button" class="action-button edit" (click)="editRequested.emit(product)">Edit</button>
+                  <button type="button" class="action-button delete" (click)="deleteRequested.emit(product)">Delete</button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+
+  @if (products.length > 0) {
+    <div class="mobile-cards">
+      @for (product of products; track product.productId) {
+        <article class="product-card">
+          <div class="product-card-top">
+            <div>
+              <p class="product-id">#{{ product.productId }}</p>
+              <h3>{{ product.productName }}</h3>
+            </div>
+            <span class="expiry-pill" [class.expired]="product.isExpire">
+              {{ product.isExpire ? 'Expired' : 'Active' }}
+            </span>
+          </div>
+
+          <p class="product-description">{{ product.productDescription }}</p>
+
+          <div class="product-meta-grid">
+            <div>
+              <span class="meta-label">Price</span>
+              <strong class="price-cell">{{ product.productPrice }}</strong>
+            </div>
+            <div>
+              <span class="meta-label">Category</span>
+              <strong>{{ product.productCategory || '-' }}</strong>
+            </div>
+            <div>
+              <span class="meta-label">Date</span>
+              <strong>{{ product.dateTime | date: 'mediumDate' }}</strong>
+            </div>
+          </div>
+
+          <div class="card-actions">
+            <button type="button" class="action-button edit" (click)="editRequested.emit(product)">Edit</button>
+            <button type="button" class="action-button delete" (click)="deleteRequested.emit(product)">Delete</button>
+          </div>
+        </article>
+      }
+    </div>
+  }
+</section>

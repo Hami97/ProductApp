@@ -1,0 +1,103 @@
+<section class="page-shell">
+  <div class="page-glow page-glow-left"></div>
+  <div class="page-glow page-glow-right"></div>
+
+  <header class="page-header">
+    <div class="hero-copy">
+      <p class="eyebrow">Angular + ASP.NET Core</p>
+      <h1>Product Manager</h1>
+      <p class="lede">A cleaner workspace for adding, reviewing, and maintaining products against your SQL-backed API.</p>
+
+      <div class="hero-meta">
+        <span class="hero-chip">Live CRUD workflow</span>
+        <span class="hero-chip hero-chip-muted">Responsive dashboard</span>
+      </div>
+    </div>
+
+    <div class="hero-actions">
+      <div class="stats-grid">
+        <article class="stat-card">
+          <span class="stat-label">Total</span>
+          <strong>{{ totalProducts }}</strong>
+        </article>
+        <article class="stat-card">
+          <span class="stat-label">Active</span>
+          <strong>{{ activeProducts }}</strong>
+        </article>
+        <article class="stat-card">
+          <span class="stat-label">Expired</span>
+          <strong>{{ expiredProducts }}</strong>
+        </article>
+        <article class="stat-card">
+          <span class="stat-label">Categories</span>
+          <strong>{{ categoriesCount }}</strong>
+        </article>
+      </div>
+
+      <button type="button" class="secondary-button" (click)="loadProducts()">Refresh</button>
+    </div>
+  </header>
+
+  <section class="toolbar-strip">
+    <div class="toolbar-copy">
+      <span class="toolbar-dot"></span>
+      <span>Inventory workspace</span>
+    </div>
+    <div class="toolbar-badges">
+      <button
+        type="button"
+        class="toolbar-badge"
+        [class.active]="selectedMode === 'create'"
+        (click)="setMode('create')"
+      >
+        Create
+      </button>
+      <button
+        type="button"
+        class="toolbar-badge"
+        [class.active]="selectedMode === 'update'"
+        (click)="setMode('update')"
+      >
+        Update
+      </button>
+      <button
+        type="button"
+        class="toolbar-badge"
+        [class.active]="selectedMode === 'delete'"
+        (click)="setMode('delete')"
+      >
+        Delete
+      </button>
+    </div>
+  </section>
+
+  @if (errorMessage) {
+    <p class="status error">{{ errorMessage }}</p>
+  }
+
+  @if (successMessage) {
+    <p class="status success">{{ successMessage }}</p>
+  }
+
+  <div class="content-grid">
+    <app-product-editor
+      class="form-panel"
+      [mode]="selectedMode"
+      [form]="productForm"
+      [isSaving]="isSaving"
+      [editingProductId]="editingProductId"
+      [title]="editorTitle"
+      [hint]="editorHint"
+      [submitLabel]="submitLabel"
+      (submitRequested)="submit()"
+      (cancelRequested)="cancelEdit()"
+    />
+
+    <app-product-inventory
+      [products]="products"
+      [isLoading]="isLoading"
+      (editRequested)="editProduct($event)"
+      (deleteRequested)="deleteProduct($event)"
+    />
+  </div>
+</section>
